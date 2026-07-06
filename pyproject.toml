@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-ai"
+version = "0.1.0"
+description = "JARVIS AI - a modular AI desktop assistant and agent operating system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "httpx>=0.27",
+    "structlog>=24.1",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+gui = ["customtkinter>=5.2", "pillow>=10.0"]
+memory = ["chromadb>=0.5"]
+voice = ["SpeechRecognition>=3.10", "pyttsx3>=2.90", "openai-whisper>=20231117"]
+vision = ["opencv-python>=4.9", "pytesseract>=0.3", "mss>=9.0"]
+control = ["pyautogui>=0.9", "pyperclip>=1.8", "pygetwindow>=0.0.9"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+web = ["beautifulsoup4>=4.12", "pypdf>=4.0"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "black>=24.0", "ruff>=0.4", "mypy>=1.9"]
+all = ["jarvis-ai[gui,memory,voice,vision,control,api,web]"]
+
+[project.scripts]
+jarvis = "jarvis.main:main"
+
+[tool.setuptools.packages.find]
+include = ["jarvis*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
